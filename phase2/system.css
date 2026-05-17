@@ -1,0 +1,199 @@
+/* ────────────────────────────────────────────────────────────
+   ShowYourself.me — Phase 2 Design System
+   Strict B/W · Geist · luftig · editorial
+   ─────────────────────────────────────────────────────────── */
+
+:root {
+  /* Fonts */
+  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-body:    "Geist", ui-sans-serif, system-ui, sans-serif;
+  --font-label:   "Geist Mono", "IBM Plex Mono", ui-monospace, monospace;
+
+  /* Type weights */
+  --w-display: 200;
+  --w-body:    300;
+  --w-label:   300;
+
+  /* Type sizes */
+  --s-display:    90px;
+  --s-section:    50px;
+  --s-subhead:    28px;
+  --s-body:       16px;
+  --s-lead:       18px;
+  --s-label:      11px;
+  --s-tiny:       10px;
+
+  /* Tracking */
+  --t-display: -0.025em;
+  --t-section: -0.02em;
+  --t-body:     0em;
+  --t-label:    0.20em;
+
+  /* Line heights */
+  --lh-display: 1.02;
+  --lh-section: 1.08;
+  --lh-subhead: 1.2;
+  --lh-body:    1.55;
+  --lh-lead:    1.5;
+
+  /* Rhythm */
+  --pad-section:  160px;
+  --pad-card:      48px;
+  --gutter:       clamp(28px, 5vw, 80px);
+  --container:    1180px;
+
+  /* Color (strict B/W) */
+  --ink:     #000;
+  --paper:   #fff;
+  --hair:    rgba(0,0,0,0.12);
+  --hair-2:  rgba(0,0,0,0.06);
+  --mute:    rgba(0,0,0,0.42);
+  --dim:     rgba(0,0,0,0.6);
+  --whisper: rgba(0,0,0,0.04);
+}
+
+/* ── Reset ──────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; }
+.sy { margin: 0; padding: 0; background: var(--paper); color: var(--ink);
+  font-family: var(--font-body); font-weight: var(--w-body); font-size: var(--s-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
+}
+.sy *, .sy *::before, .sy *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* ── Utilities ──────────────────────────────────────────── */
+.sy-eyebrow {
+  font-family: var(--font-label);
+  font-weight: var(--w-label);
+  font-size: var(--s-label);
+  letter-spacing: var(--t-label);
+  text-transform: uppercase;
+  color: var(--mute);
+  display: inline-block;
+}
+.sy-eyebrow--ink { color: var(--ink); }
+
+.sy-display {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--s-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--t-display);
+  color: var(--ink);
+}
+.sy-display em { font-style: italic; font-weight: inherit; }
+
+.sy-section-h {
+  font-family: var(--font-display);
+  font-weight: var(--w-display);
+  font-size: var(--s-section);
+  line-height: var(--lh-section);
+  letter-spacing: var(--t-section);
+  color: var(--ink);
+}
+.sy-section-h em { font-style: italic; font-weight: inherit; }
+
+.sy-subhead {
+  font-family: var(--font-display);
+  font-weight: 300;
+  font-size: var(--s-subhead);
+  line-height: var(--lh-subhead);
+  letter-spacing: -0.01em;
+  color: var(--ink);
+}
+
+.sy-lead {
+  font-family: var(--font-body);
+  font-weight: var(--w-body);
+  font-size: var(--s-lead);
+  line-height: var(--lh-lead);
+  color: var(--dim);
+  max-width: 56ch;
+}
+
+.sy-body {
+  font-family: var(--font-body);
+  font-weight: var(--w-body);
+  font-size: var(--s-body);
+  line-height: var(--lh-body);
+  color: var(--dim);
+}
+
+.sy-label {
+  font-family: var(--font-label);
+  font-weight: var(--w-label);
+  font-size: var(--s-label);
+  letter-spacing: var(--t-label);
+  text-transform: uppercase;
+  color: var(--mute);
+}
+
+.sy-hairline { border-top: 1px solid var(--hair); }
+.sy-hairline-ink { border-top: 1px solid var(--ink); }
+
+/* ── Button ─────────────────────────────────────────────── */
+.sy-btn {
+  font-family: var(--font-label);
+  font-size: 10.5px;
+  font-weight: 400;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  padding: 16px 26px;
+  border-radius: 999px;
+  border: 1px solid var(--ink);
+  text-decoration: none;
+  color: var(--ink);
+  background: transparent;
+  cursor: pointer;
+  transition: background .25s ease, color .25s ease, transform .25s ease;
+  display: inline-flex; align-items: center; gap: 10px;
+  white-space: nowrap;
+}
+.sy-btn:hover { background: var(--ink); color: var(--paper); }
+.sy-btn--primary { background: var(--ink); color: var(--paper); }
+.sy-btn--primary:hover { background: transparent; color: var(--ink); }
+.sy-btn--ghost { border: none; padding: 16px 0; border-bottom: 1px solid currentColor; border-radius: 0; }
+.sy-btn--ghost:hover { background: transparent; color: var(--ink); opacity: .6; }
+
+/* ── Nav ────────────────────────────────────────────────── */
+.sy-nav { display:flex; align-items:center; justify-content:space-between; padding: 28px var(--gutter); }
+.sy-nav__logo {
+  font-family: var(--font-label); font-weight: 400;
+  font-size: 11px; letter-spacing: 0.28em; text-transform: uppercase;
+}
+.sy-nav__links { display:flex; gap: 36px; font-family: var(--font-label);
+  font-size: 10.5px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase;
+}
+.sy-nav__links a { color: var(--ink); text-decoration:none; opacity:.7; transition: opacity .2s; }
+.sy-nav__links a:hover { opacity: 1; }
+
+/* ── Frame chrome (each artboard) ──────────────────────── */
+.sy-frame { position: relative; width: 100%; height: 100%; overflow: hidden;
+  background: var(--paper); color: var(--ink); font-family: var(--font-body);
+}
+.sy-frame--ink { background: var(--ink); color: var(--paper); }
+.sy-frame--ink .sy-display,
+.sy-frame--ink .sy-section-h,
+.sy-frame--ink .sy-subhead { color: var(--paper); }
+.sy-frame--ink .sy-eyebrow,
+.sy-frame--ink .sy-label { color: rgba(255,255,255,.5); }
+.sy-frame--ink .sy-lead,
+.sy-frame--ink .sy-body { color: rgba(255,255,255,.75); }
+.sy-frame--ink .sy-btn { color: var(--paper); border-color: var(--paper); }
+.sy-frame--ink .sy-btn:hover { background: var(--paper); color: var(--ink); }
+.sy-frame--ink .sy-btn--primary { background: var(--paper); color: var(--ink); }
+.sy-frame--ink .sy-btn--primary:hover { background: transparent; color: var(--paper); }
+.sy-frame--ink .sy-hairline { border-color: rgba(255,255,255,.18); }
+
+/* Animated marquee/ticker helper used in mechanic-heavy versions */
+@keyframes sy-drift-up {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+@keyframes sy-drift-left {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes sy-blink {
+  0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; }
+}

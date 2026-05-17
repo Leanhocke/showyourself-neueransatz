@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<title>★★★ Mustermann GmbH ★★★ Ihre Heizung Sanitär Klima Experten seit 1985!!! ★ Willkommen ★</title>
+<style>
+  /* ── Authentic Web 1.0 ugly ─────────────────────────── */
+  body {
+    margin: 0; padding: 0;
+    background-color: #008B8B;
+    /* Tiled "pattern" — diagonal stripes via repeating gradient */
+    background-image:
+      repeating-linear-gradient(45deg,
+        rgba(255,255,255,0.06) 0 8px,
+        transparent 8px 16px),
+      repeating-linear-gradient(-45deg,
+        rgba(0,0,0,0.06) 0 8px,
+        transparent 8px 16px);
+    font-family: "Times New Roman", Times, serif;
+    color: #000;
+    cursor: crosshair;
+  }
+  a { color: #0000EE; text-decoration: underline; }
+  a:visited { color: #551A8B; }
+  a:hover { color: #FF0000; background: #FFFF00; }
+
+  .page {
+    width: 760px; margin: 16px auto;
+    background: #FFFFFF;
+    border: 4px ridge #808080;
+    padding: 12px;
+  }
+
+  .top-banner {
+    text-align: center;
+    background: linear-gradient(180deg, #FFD700 0%, #FFA500 100%);
+    border: 3px outset #FFD700;
+    padding: 14px 8px 18px;
+    margin-bottom: 8px;
+  }
+  .logo-h1 {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 44px;
+    font-weight: 900;
+    color: #B22222;
+    text-shadow:
+      2px 2px 0 #FFFF00,
+      4px 4px 0 #000000;
+    letter-spacing: 2px;
+    margin: 0 0 4px;
+  }
+  .logo-h1 .star { color: #FFD700; text-shadow: 1px 1px 0 #000; }
+  .logo-sub {
+    font-family: "Comic Sans MS", cursive;
+    font-style: italic;
+    font-size: 18px;
+    color: #00008B;
+    margin: 0;
+  }
+  .logo-est {
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 11px;
+    background: #000;
+    color: #00FF00;
+    padding: 2px 8px;
+    display: inline-block;
+    margin-top: 8px;
+    letter-spacing: 2px;
+  }
+
+  .nav {
+    text-align: center;
+    background: #C0C0C0;
+    border: 2px inset #808080;
+    padding: 8px;
+    margin: 8px 0;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 14px;
+  }
+  .nav a {
+    font-weight: bold;
+    margin: 0 2px;
+    padding: 2px 6px;
+    background: #ECECEC;
+    border: 2px outset #C0C0C0;
+    text-decoration: none;
+  }
+  .nav a:hover { background: #FFFF00; border-style: inset; }
+
+  .marquee-band {
+    background: #FF0000;
+    color: #FFFF00;
+    border-top: 2px solid #000;
+    border-bottom: 2px solid #000;
+    padding: 4px 0;
+    margin: 6px 0;
+    font-family: "Courier New", monospace;
+    font-weight: bold;
+    font-size: 14px;
+    overflow: hidden;
+    white-space: nowrap;
+  }
+  .marquee-inner {
+    display: inline-block; padding-left: 100%;
+    animation: marq 24s linear infinite;
+  }
+  @keyframes marq { to { transform: translateX(-100%); } }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 0; margin-top: 8px;
+    border: 2px inset #808080;
+  }
+  .sidebar {
+    background: #FFFF00;
+    padding: 12px;
+    border-right: 2px solid #000;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 13px;
+  }
+  .sidebar h3 {
+    text-align: center;
+    color: #B22222;
+    font-family: Impact, sans-serif;
+    font-size: 16px;
+    background: #000;
+    color: #FFFF00;
+    padding: 2px;
+    margin: 0 0 8px;
+    letter-spacing: 1px;
+  }
+  .sidebar ul { list-style: none; padding: 0; margin: 0 0 12px; }
+  .sidebar li { margin: 6px 0; }
+  .sidebar li::before { content: "► "; color: #B22222; font-weight: bold; }
+  .sidebar a { font-weight: bold; }
+  .counter {
+    background: #000; color: #00FF00;
+    font-family: "Courier New", monospace;
+    text-align: center; padding: 6px;
+    margin: 8px 0;
+    font-weight: bold;
+    border: 2px outset #00FF00;
+  }
+  .counter small { color: #FFFF00; font-size: 9px; display: block; }
+
+  .hotline {
+    background: #FF1493; color: #FFFFFF;
+    border: 3px ridge #FFFFFF;
+    text-align: center;
+    padding: 10px 6px;
+    margin: 12px 0 6px;
+    font-family: Impact, sans-serif;
+    letter-spacing: 1px;
+  }
+  .hotline .num {
+    font-family: "Courier New", monospace;
+    font-size: 18px;
+    color: #FFFF00;
+    display: block;
+    text-shadow: 1px 1px 0 #000;
+    margin: 4px 0;
+  }
+
+  .main {
+    background: #FFFFFF;
+    padding: 16px 18px;
+  }
+  .main h2 {
+    font-family: "Comic Sans MS", cursive;
+    color: #B22222;
+    font-size: 26px;
+    text-align: center;
+    text-shadow: 2px 2px 0 #FFFF00;
+    margin: 0 0 14px;
+  }
+  .main .greet { font-style: italic; font-size: 16px; margin: 12px 0; }
+  .main p { font-size: 14px; line-height: 1.5; margin: 8px 0; }
+  .main .highlight { background: #FFFF00; padding: 0 4px; font-weight: bold; }
+  .main .red { color: #FF0000; font-weight: bold; }
+  .main h3 {
+    font-family: Impact, sans-serif;
+    color: #00008B;
+    font-size: 18px;
+    border-bottom: 3px double #00008B;
+    padding-bottom: 2px;
+    margin: 18px 0 10px;
+    letter-spacing: 1px;
+  }
+  .main ul.bullets { list-style: none; padding: 0; margin: 8px 0; }
+  .main ul.bullets li {
+    font-family: "Comic Sans MS", cursive;
+    font-size: 14px;
+    line-height: 1.8;
+    padding-left: 8px;
+  }
+  .main ul.bullets li::before { content: "★ "; color: #FFD700; text-shadow: 0 0 1px #000; }
+
+  .cta-cluster {
+    text-align: center;
+    background: #FFFACD;
+    border: 3px dashed #FF8C00;
+    padding: 14px;
+    margin: 16px 0;
+  }
+  .cta-cluster a {
+    display: inline-block;
+    background: linear-gradient(180deg, #FFD700 0%, #FF8C00 100%);
+    border: 3px outset #FFD700;
+    color: #B22222;
+    font-family: Impact, sans-serif;
+    font-size: 18px;
+    padding: 8px 18px;
+    text-decoration: none;
+    text-shadow: 1px 1px 0 #FFF;
+    margin: 4px;
+    letter-spacing: 1px;
+  }
+  .cta-cluster a:hover { border-style: inset; background: #FFFF00; }
+  .cta-cluster .blink {
+    color: #B22222; font-weight: bold; font-size: 13px;
+    animation: blink 0.9s infinite; display: block; margin-top: 8px;
+    font-family: "Comic Sans MS", cursive;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .photo-box {
+    width: 100%; height: 120px;
+    background:
+      repeating-linear-gradient(135deg, #C0C0C0 0 8px, #A0A0A0 8px 16px);
+    border: 4px ridge #808080;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Courier New", monospace; font-size: 11px;
+    color: #404040; margin: 12px 0; letter-spacing: 2px;
+  }
+
+  .construction {
+    text-align: center;
+    background: repeating-linear-gradient(
+      45deg, #FFD700 0 16px, #000000 16px 32px);
+    color: #FFFFFF; text-shadow: 2px 2px 0 #000;
+    font-family: Impact, sans-serif;
+    font-size: 14px;
+    padding: 6px;
+    border: 3px solid #000;
+    margin: 12px 0;
+    letter-spacing: 2px;
+  }
+  .construction .icon { animation: blink 0.8s infinite; display: inline-block; margin: 0 8px; }
+
+  .guestbook-box {
+    background: #FFE4E1;
+    border: 3px double #FF1493;
+    padding: 10px;
+    margin: 14px 0;
+    font-family: "Comic Sans MS", cursive;
+    font-size: 13px;
+    text-align: center;
+  }
+  .guestbook-box h4 {
+    margin: 0 0 6px; color: #FF1493;
+    font-family: Impact, sans-serif; letter-spacing: 2px;
+  }
+
+  .ref-table {
+    width: 100%; border-collapse: collapse;
+    margin: 12px 0; font-size: 12px;
+  }
+  .ref-table th, .ref-table td {
+    border: 1px solid #000; padding: 4px 8px; text-align: left;
+  }
+  .ref-table th { background: #00008B; color: #FFFF00; font-family: Impact, sans-serif; letter-spacing: 1px; }
+  .ref-table tr:nth-child(even) { background: #FFE4B5; }
+
+  .badges {
+    text-align: center;
+    background: #C0C0C0;
+    border: 2px inset #808080;
+    padding: 10px;
+    margin: 12px 0 6px;
+  }
+  .badge {
+    display: inline-block;
+    background: #000080; color: #FFFFFF;
+    font-family: "Courier New", monospace;
+    font-size: 9px;
+    padding: 4px 6px;
+    border: 2px outset #4040A0;
+    margin: 2px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+  .badge.netscape { background: #006400; }
+  .badge.ie { background: #00008B; }
+  .badge.notepad { background: #B22222; }
+  .badge.html { background: #FF8C00; color: #000; }
+
+  .footer {
+    text-align: center;
+    font-family: "Courier New", monospace;
+    font-size: 11px;
+    color: #FFFFFF;
+    padding: 14px 8px 8px;
+    line-height: 1.6;
+    background: #00008B;
+    border-top: 4px ridge #4040A0;
+    margin-top: 12px;
+  }
+  .footer a { color: #FFFF00; }
+  .footer .updated { color: #FF69B4; font-weight: bold; }
+
+  hr.fancy { border: none; height: 6px;
+    background: repeating-linear-gradient(90deg, #FF0000 0 12px, #FFFF00 12px 24px, #00FF00 24px 36px);
+    margin: 6px 0; }
+
+  /* "Welcome" big text */
+  .welcome-art {
+    font-family: Impact, "Arial Black", sans-serif;
+    font-size: 28px;
+    text-align: center;
+    color: #FF1493;
+    text-shadow:
+      2px 2px 0 #FFFF00,
+      -2px -2px 0 #00CED1,
+      0 0 8px #FFFFFF;
+    margin: 8px 0;
+    letter-spacing: 1px;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top-banner">
+    <h1 class="logo-h1"><span class="star">★</span> MUSTERMANN GMBH <span class="star">★</span></h1>
+    <p class="logo-sub">~*~ Ihr zuverlässiger Partner für Heizung, Sanitär &amp; Klima ~*~</p>
+    <span class="logo-est">EST. 1985 · NÜRNBERG · MEISTERBETRIEB</span>
+  </div>
+
+  <div class="nav">
+    <a href="#">★ STARTSEITE</a>
+    <a href="#">ÜBER UNS</a>
+    <a href="#">LEISTUNGEN</a>
+    <a href="#">REFERENZEN</a>
+    <a href="#">PREISE</a>
+    <a href="#">KONTAKT</a>
+    <a href="#">GÄSTEBUCH ★</a>
+  </div>
+
+  <div class="marquee-band">
+    <span class="marquee-inner">
+      +++ NEU: Mustermann GmbH ist jetzt auch im Internet! +++ Notdienst 24/7 verfügbar +++ Bis zu 30% Rabatt auf Heizungsmodernisierung im April !!! +++ Besuchen Sie unser GÄSTEBUCH +++ ANGEBOT JETZT ANFRAGEN +++ Achtung: Diese Seite wird laufend aktualisiert +++
+    </span>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar">
+      <h3>SCHNELLAUSWAHL</h3>
+      <ul>
+        <li><a href="#">Heizungen</a></li>
+        <li><a href="#">Sanitär</a></li>
+        <li><a href="#">Klimaanlagen</a></li>
+        <li><a href="#">Notdienst</a></li>
+        <li><a href="#">Wartung</a></li>
+        <li><a href="#">Förderung</a></li>
+        <li><a href="#">FAQ</a></li>
+      </ul>
+
+      <div class="counter">
+        00347142
+        <small>BESUCHER SEIT 1999</small>
+      </div>
+
+      <div class="hotline">
+        24h NOTDIENST
+        <span class="num">0911-442 980</span>
+        <span style="font-size:11px;">Mo-Fr 8-18 Uhr</span>
+      </div>
+
+      <div style="text-align:center; font-size:11px; margin-top:12px;">
+        <a href="#">★ Gästebuch eintragen ★</a><br>
+        <a href="#">✉ E-Mail schreiben</a><br>
+        <a href="#">⬇ AGB als .doc</a>
+      </div>
+    </aside>
+
+    <main class="main">
+      <div class="welcome-art">★ ¸.•*¨*•. WILLKOMMEN .•*¨*•.¸ ★</div>
+
+      <h2>~ Auf unserer Homepage ~</h2>
+
+      <p class="greet">Sehr geehrte Damen und Herren,</p>
+
+      <p>herzlich willkommen auf den <span class="red">offiziellen Internetseiten</span>
+      der Firma <b>Mustermann GmbH</b> aus Nürnberg! Wir freuen uns sehr, dass Sie zu uns gefunden
+      haben. Auf den folgenden Seiten möchten wir <span class="highlight">Ihnen unseren Betrieb
+      und unsere umfangreichen Dienstleistungen vorstellen</span>.</p>
+
+      <p>Seit mehr als <b>40 Jahren</b> stehen wir in Nürnberg und Umgebung für Qualität,
+      Zuverlässigkeit und kompetenten Service rund um Heizung, Sanitär und Klimatechnik.
+      <span class="red">Vertrauen Sie auf einen Familienbetrieb in dritter Generation!!!</span></p>
+
+      <div class="construction">
+        <span class="icon">🚧</span> ACHTUNG: DIESE SEITE WIRD GERADE AKTUALISIERT <span class="icon">🚧</span>
+      </div>
+
+      <div class="photo-box">[ HIER FOTO VOM CHEF EINFÜGEN — 640 x 480 ]</div>
+
+      <h3>UNSERE LEISTUNGEN AUF EINEN BLICK</h3>
+      <ul class="bullets">
+        <li>Heizungsbau und Heizungsmodernisierung (Gas, Öl, Pellet, Wärmepumpe)</li>
+        <li>Komplette Sanitärinstallation für Bad, Küche und WC</li>
+        <li>Klimaanlagen — Planung, Einbau und Wartung</li>
+        <li>Notdienst rund um die Uhr — auch an Sonn- und Feiertagen!!!</li>
+        <li>Beratung und Förderprogramm-Check (BAFA, KfW)</li>
+        <li>Wartungsverträge zu günstigen Konditionen</li>
+      </ul>
+
+      <div class="cta-cluster">
+        <a href="#">►► JETZT KONTAKT AUFNEHMEN ◄◄</a>
+        <a href="#">⭐ KOSTENLOSES ANGEBOT ⭐</a>
+        <a href="#">PREISLISTE ALS .PDF</a>
+        <span class="blink">★ Achtung Sonderaktion!!! Klicken Sie HIER für 30% Rabatt ★</span>
+      </div>
+
+      <h3>UNSERE REFERENZEN</h3>
+      <p>Wir durften bereits für zahlreiche zufriedene Kunden tätig werden:</p>
+      <table class="ref-table">
+        <thead>
+          <tr><th>JAHR</th><th>OBJEKT</th><th>LEISTUNG</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2024</td><td>Wohnanlage Erlenstegen</td><td>Heizungsmodernisierung 36 WE</td></tr>
+          <tr><td>2023</td><td>Hotel zur Post, Nbg.</td><td>Klima &amp; Sanitär komplett</td></tr>
+          <tr><td>2022</td><td>Bäckerei Hartmann</td><td>Wärmepumpe + Wartung</td></tr>
+          <tr><td>2021</td><td>Praxis Dr. Müller</td><td>Sanitär komplett</td></tr>
+        </tbody>
+      </table>
+
+      <hr class="fancy">
+
+      <h3>WAS UNSERE KUNDEN SAGEN</h3>
+      <p style="font-style: italic; font-family: 'Comic Sans MS';">
+        „Pünktlich, freundlich, kompetent — kann ich nur empfehlen!" <br>
+        <span style="font-size:11px;">— Familie Schmidt, Nürnberg</span>
+      </p>
+      <p style="font-style: italic; font-family: 'Comic Sans MS';">
+        „Notdienst um 3 Uhr morgens — und in 30 Minuten waren sie da. Top!" <br>
+        <span style="font-size:11px;">— Hotel zur Post</span>
+      </p>
+
+      <div class="guestbook-box">
+        <h4>★ GÄSTEBUCH ★</h4>
+        Schreiben Sie uns einen Eintrag und gewinnen Sie<br>
+        einen Einkaufsgutschein im Wert von 20 DM!!!<br>
+        <a href="#">► EINTRAG VERFASSEN ◄</a>
+      </div>
+
+      <p style="font-size:12px; text-align:center; font-family:'Courier New', monospace;">
+        Diese Seite wurde optimiert für Internet Explorer 5.x ab 800 × 600 Pixel.<br>
+        Bei Problemen wenden Sie sich bitte an webmaster@mustermann.de
+      </p>
+    </main>
+  </div>
+
+  <div class="badges">
+    <span class="badge ie">Best viewed in IE 5+</span>
+    <span class="badge netscape">Netscape Friendly</span>
+    <span class="badge notepad">Made with Notepad</span>
+    <span class="badge html">Valid HTML 4.01</span>
+    <span class="badge">800 × 600</span>
+    <span class="badge">Java enabled</span>
+  </div>
+
+  <div class="footer">
+    <span class="updated">Last updated: 14. März 2008</span><br>
+    © 1998–2008 Mustermann GmbH · Alle Rechte vorbehalten<br>
+    Webdesign by Microsoft FrontPage 2000 · <a href="#">Impressum</a> · <a href="#">Datenschutz</a><br>
+    <span style="font-size:9px;">Diese Seite enthält Frames und JavaScript</span>
+  </div>
+
+</div>
+</body>
+</html>

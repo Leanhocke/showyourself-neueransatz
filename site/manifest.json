@@ -1,0 +1,18 @@
+{
+  "name": "ShowYourself.me — Creative Studio Nürnberg",
+  "short_name": "ShowYourself",
+  "description": "Strategie, Stimme und Komposition aus Nürnberg. Web · Branding · Foto · Video — alles aus einer Werkstatt.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "lang": "de",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

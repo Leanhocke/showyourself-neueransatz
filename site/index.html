@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>ShowYourself.me — Creative Studio Nürnberg</title>
+<meta name="description" content="Strategie, Stimme und Komposition aus Nürnberg. Web · Branding · Foto · Video — alles aus einer Werkstatt." />
+<meta name="author" content="Léan Hocke & Niklas Bendel" />
+<meta name="robots" content="index, follow" />
+<link rel="canonical" href="https://showyourself.me/" />
+
+<!-- Favicon -->
+<link rel="icon" type="image/svg+xml" href="favicon.svg" />
+<link rel="apple-touch-icon" href="favicon.svg" />
+<link rel="manifest" href="manifest.json" />
+<meta name="theme-color" content="#000000" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://showyourself.me/" />
+<meta property="og:title" content="ShowYourself.me — Creative Studio Nürnberg" />
+<meta property="og:description" content="Strategie, Stimme und Komposition aus Nürnberg. Web · Branding · Foto · Video — alles aus einer Werkstatt." />
+<meta property="og:locale" content="de_DE" />
+<!-- og:image: füge hier ein 1200×630 px PNG/JPG ein, z.B.:
+<meta property="og:image" content="https://showyourself.me/og-image.jpg" /> -->
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="ShowYourself.me — Creative Studio Nürnberg" />
+<meta name="twitter:description" content="Strategie, Stimme und Komposition aus Nürnberg. Web · Branding · Foto · Video — alles aus einer Werkstatt." />
+<!-- twitter:image: gleicher Pfad wie og:image -->
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Geist:wght@100..700&family=Geist+Mono:wght@100..500&family=IBM+Plex+Mono:wght@200;300;400&display=swap" />
+
+<link rel="stylesheet" href="system.css" />
+
+<style>
+  html { scroll-behavior: smooth; }
+  body { overflow-x: hidden; }
+  section[id] { scroll-margin-top: 80px; }
+
+  /* Anchor a screen-reader / data label per section so comments resolve */
+  [data-screen-label] { /* purely informational */ }
+
+  /* ── Site Nav ────────────────────────────── */
+  .site-nav{
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display:flex; align-items:center; justify-content:space-between;
+    padding: 22px var(--gutter);
+    background: transparent;
+    transition: background .35s ease, padding .35s ease, border-color .35s ease;
+    border-bottom: 1px solid transparent;
+  }
+  .site-nav.is-scrolled{
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(18px) saturate(160%);
+    padding: 16px var(--gutter);
+    border-bottom-color: var(--hair);
+  }
+  .site-nav__logo{
+    font-family: var(--font-label); font-weight: 400;
+    font-size: 12px; letter-spacing: 0.28em; text-transform: uppercase;
+    color: var(--ink); text-decoration:none;
+  }
+  .site-nav__links{
+    display:flex; gap: 36px; align-items:center;
+    font-family: var(--font-label);
+    font-size: 11px; font-weight: 300; letter-spacing: 0.22em; text-transform: uppercase;
+  }
+  .site-nav__links a{ color: var(--ink); text-decoration:none; opacity:.7; transition: opacity .2s; }
+  .site-nav__links a:hover{ opacity: 1; }
+  .site-nav__cta{
+    font-family: var(--font-label); font-size: 10.5px; font-weight: 400;
+    letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--ink); text-decoration:none;
+    padding: 12px 18px;
+    border: 1px solid var(--ink); border-radius: 999px;
+    transition: background .25s ease, color .25s ease;
+  }
+  .site-nav__cta:hover{ background: var(--ink); color: var(--paper); }
+  @media (max-width: 880px){
+    .site-nav__links{ display:none; }
+  }
+
+  /* Section base — full-bleed, vertical rhythm via system pad */
+  .site-section{
+    padding: var(--pad-section) 0;
+    position: relative;
+  }
+  .site-section:first-of-type{ padding-top: 0; }
+
+  /* Container */
+  .container{ max-width: var(--container); margin: 0 auto; padding: 0 var(--gutter); }
+  .container--wide{ max-width: 1480px; }
+</style>
+</head>
+<body>
+
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="ader.js"></script>
+
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+<script type="text/babel" src="utils.jsx"></script>
+
+<script type="text/babel" src="sections/hero.jsx"></script>
+<script type="text/babel" src="sections/statement.jsx"></script>
+<script type="text/babel" src="sections/audit.jsx"></script>
+<script type="text/babel" src="sections/transformation.jsx"></script>
+<script type="text/babel" src="sections/drei-wege.jsx"></script>
+<script type="text/babel" src="sections/leistungen.jsx"></script>
+<script type="text/babel" src="sections/vorgehen.jsx"></script>
+<script type="text/babel" src="sections/studio.jsx"></script>
+<script type="text/babel" src="sections/faq.jsx"></script>
+<script type="text/babel" src="sections/kontakt.jsx"></script>
+<script type="text/babel" src="sections/footer.jsx"></script>
+
+<script type="text/babel" src="tweaks.jsx"></script>
+
+<script type="text/babel" src="app.jsx"></script>
+
+</body>
+</html>

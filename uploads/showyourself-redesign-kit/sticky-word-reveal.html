@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Sticky Word Reveal — Mechanic Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-family: sans-serif; }
+
+    /* ── Der Wrapper ist 2× Viewport-Höhe.
+       Wenn der User durch ihn scrollt, bleibt der innere .pin stehen.
+       progress geht dabei von 0 → 1. ── */
+    .sticky-wrap {
+      position: relative;
+      height: 200vh; /* 2× vh damit Scroll-Raum entsteht */
+    }
+    .sticky-pin {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 4rem;
+    }
+
+    /* ── Wort-Container ── */
+    .word-text {
+      max-width: 860px;
+      font-size: clamp(1.4rem, 3vw, 2.6rem);
+      line-height: 1.4;
+      /* Kein Design — Claude bestimmt Schrift, Farbe, Spacing */
+    }
+    .word-text .word {
+      /* opacity wird per JS inline gesetzt: 0.12 → 1.0 */
+      transition: opacity 0.05s linear;
+      display: inline; /* wichtig: kein block, damit Zeilenumbruch natürlich bleibt */
+    }
+
+    /* ── Progress-Bar (optional, unten) ── */
+    .progress-bar-wrap {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: rgba(0,0,0,0.1);
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #000;
+      transition: width 0.05s linear;
+    }
+
+    /* Spacer damit man den Effekt sieht */
+    .spacer { height: 100vh; background: #f5f5f5; display: grid; place-items: center; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #999; }
+  </style>
+</head>
+<body>
+
+  <!-- Spacer vor der Sektion -->
+  <div class="spacer">↓ Scroll nach unten</div>
+
+  <!-- ── Sticky Word Reveal Sektion ── -->
+  <div class="sticky-wrap" id="statement-wrap">
+    <div class="sticky-pin">
+      <p class="word-text" id="word-text">
+        <!-- Wörter werden per JS eingefügt -->
+      </p>
+    </div>
+  </div>
+
+  <!-- Progress-Bar -->
+  <div class="progress-bar-wrap">
+    <div class="progress-bar-fill" id="progress-fill"></div>
+  </div>
+
+  <!-- Spacer nach der Sektion -->
+  <div class="spacer">Ende der Sektion</div>
+
+  <script>
+    // ── Inhalt ─────────────────────────────────────────────────
+    // Hier eigenen Text eintragen.
+    const TEXT = `Gerade jetzt sucht jemand nach einem Betrieb wie deinem.
+Findet deinen Mitbewerber zuerst. Klickt. Bucht. Du bekommst keine Absage.
+Du bekommst gar nichts. Weil die, die nicht sichtbar sind, keine Anfragen kriegen.
+Nicht weil dein Angebot schlechter ist. Deine Website zeigt es nur niemandem.`;
+
+    // ── Wörter rendern ──────────────────────────────────────────
+    const container = document.getElementById('word-text');
+    const words = TEXT.trim().split(/\s+/);
+
+    words.forEach((word, i) => {
+      const span = document.createElement('span');
+      span.className = 'word';
+      span.textContent = word;
+      span.style.opacity = '0.12';
+      container.appendChild(span);
+      if (i < words.length - 1) container.appendChild(document.createTextNode(' '));
+    });
+
+    const wordSpans = container.querySelectorAll('.word');
+
+    // ── Scroll → progress ──────────────────────────────────────
+    // progress: 0 wenn Wrapper-Oberkante am Viewport-Top,
+    //           1 wenn Wrapper-Unterkante den Viewport verlässt.
+    const wrap = document.getElementById('statement-wrap');
+    const fill = document.getElementById('progress-fill');
+
+    // Reveal-Fenster: Wörter starten bei progress 0.06, fertig bei 0.92
+    const REVEAL_START = 0.06;
+    const REVEAL_END   = 0.92;
+
+    let raf = 0;
+
+    function tick() {
+      raf = 0;
+      const rect = wrap.getBoundingClientRect();
+      const vh   = window.innerHeight || 1;
+      const total    = rect.height - vh;
+      const scrolled = -rect.top;
+      const progress = Math.max(0, Math.min(1, total > 0 ? scrolled / total : 0));
+
+      // Reveal-Progress innerhalb des Fensters
+      const revealProg = Math.max(0, Math.min(1,
+        (progress - REVEAL_START) / (REVEAL_END - REVEAL_START)
+      ));
+
+      // Jedes Wort bekommt seine Opacity
+      wordSpans.forEach((span, i) => {
+        const wordProg = words.length > 1 ? i / (words.length - 1) : 0;
+        const partial  = Math.max(0, Math.min(1, (revealProg - wordProg) * words.length));
+        const lit      = revealProg >= wordProg ? 1 : partial;
+        span.style.opacity = String(0.12 + 0.88 * lit);
+      });
+
+      // Progress-Bar
+      fill.style.width = `${Math.round(revealProg * 100)}%`;
+    }
+
+    function onScroll() {
+      if (!raf) raf = requestAnimationFrame(tick);
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    tick();
+  </script>
+</body>
+</html>

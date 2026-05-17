@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <title>Before / After Slider — Mechanic Demo</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { font-family: sans-serif; }
+
+    /* ── Slider-Container ── */
+    .slider {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      cursor: ew-resize;
+      user-select: none;
+      /* Kein Design — Claude bestimmt Farben, Rahmen, etc. */
+    }
+
+    /* Before: volle Fläche */
+    .before {
+      position: absolute;
+      inset: 0;
+      background: #e0e0e0; /* Platzhalter */
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #888;
+    }
+
+    /* After: wird per clipPath auf den rechten Teil beschränkt */
+    .after {
+      position: absolute;
+      inset: 0;
+      background: #1a1a1a; /* Platzhalter */
+      display: grid;
+      place-items: center;
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+      /* clip-path wird per JS gesetzt */
+    }
+
+    /* Divider-Linie */
+    .divider-line {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 1px;
+      background: rgba(255,255,255,0.7);
+      pointer-events: none;
+      transform: translateX(-50%);
+      /* left wird per JS gesetzt */
+    }
+
+    /* Handle (der runde Zieh-Button) */
+    .handle {
+      position: absolute;
+      top: 50%;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.1);
+      box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      /* left wird per JS gesetzt */
+    }
+    .handle-arrow {
+      width: 0; height: 0;
+      border-top: 5px solid transparent;
+      border-bottom: 5px solid transparent;
+    }
+    .handle-arrow--left  { border-right: 6px solid #111; }
+    .handle-arrow--right { border-left:  6px solid #111; }
+
+    /* Scroll-Demo Wrapper (optional, für scroll-gesteuerte Variante) */
+    .spacer { height: 100vh; display: grid; place-items: center; font-size: 0.75rem; letter-spacing: 0.2em; text-transform: uppercase; color: #999; background: #f5f5f5; }
+
+    .demo-wrap { padding: 4rem; max-width: 960px; margin: 0 auto; }
+    h2 { font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: #999; margin-bottom: 1rem; }
+
+    /* ── Scroll-gesteuerte Variante ── */
+    .sticky-wrap  { position: relative; height: 200vh; }
+    .sticky-pin   { position: sticky; top: 0; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 4rem; }
+  </style>
+</head>
+<body>
+
+  <!-- ── VARIANTE A: Manuell ziehbarer Slider ── -->
+  <div class="demo-wrap">
+    <h2>A · Manuell ziehbar</h2>
+    <div class="slider" id="slider-manual">
+      <div class="before">Vorher-Inhalt</div>
+      <div class="after" id="after-manual">Nachher-Inhalt</div>
+      <div class="divider-line" id="line-manual"></div>
+      <div class="handle" id="handle-manual">
+        <div class="handle-arrow handle-arrow--left"></div>
+        <div class="handle-arrow handle-arrow--right"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spacer">↓ Scroll für automatische Variante</div>
+
+  <!-- ── VARIANTE B: Scroll-gesteuerter Slider ── -->
+  <div class="sticky-wrap" id="sticky-slider-wrap">
+    <div class="sticky-pin">
+      <div class="demo-wrap" style="padding: 0; width: 100%; max-width: 960px;">
+        <h2>B · Scroll-gesteuert (0.18 → scroll → 0.65 → settle → 0.50)</h2>
+        <div class="slider" id="slider-scroll" style="cursor: default;">
+          <div class="before">Vorher-Inhalt</div>
+          <div class="after" id="after-scroll">Nachher-Inhalt</div>
+          <div class="divider-line" id="line-scroll"></div>
+          <div class="handle" id="handle-scroll">
+            <div class="handle-arrow handle-arrow--left"></div>
+            <div class="handle-arrow handle-arrow--right"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="spacer">Ende</div>
+
+  <script>
+    // ── Hilfsfunktion: Slider-Position setzen ─────────────────
+    function setSliderPos(pct, afterEl, lineEl, handleEl) {
+      afterEl.style.clipPath    = `inset(0 0 0 ${pct}%)`;
+      lineEl.style.left         = `${pct}%`;
+      handleEl.style.left       = `${pct}%`;
+    }
+
+    // ── VARIANTE A: Manuell ───────────────────────────────────
+    ;(function() {
+      const wrap   = document.getElementById('slider-manual');
+      const after  = document.getElementById('after-manual');
+      const line   = document.getElementById('line-manual');
+      const handle = document.getElementById('handle-manual');
+      let pos = 50;
+      let dragging = false;
+
+      setSliderPos(pos, after, line, handle);
+
+      function setFromClient(clientX) {
+        const rect = wrap.getBoundingClientRect();
+        pos = Math.max(0, Math.min(100, ((clientX - rect.left) / rect.width) * 100));
+        setSliderPos(pos, after, line, handle);
+      }
+
+      wrap.addEventListener('mousedown',  e => { dragging = true; setFromClient(e.clientX); });
+      wrap.addEventListener('touchstart', e => { dragging = true; setFromClient(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('mousemove',  e => { if (dragging) setFromClient(e.clientX); });
+      window.addEventListener('touchmove',  e => { if (dragging) setFromClient(e.touches[0].clientX); }, { passive: true });
+      window.addEventListener('mouseup',   () => { dragging = false; });
+      window.addEventListener('touchend',  () => { dragging = false; });
+    })();
+
+    // ── VARIANTE B: Scroll-gesteuert ─────────────────────────
+    ;(function() {
+      const wrap    = document.getElementById('sticky-slider-wrap');
+      const after   = document.getElementById('after-scroll');
+      const line    = document.getElementById('line-scroll');
+      const handle  = document.getElementById('handle-scroll');
+      let raf = 0;
+
+      // Gleiche Scroll-→-Progress-Logik wie im Original
+      function scrollToProgress() {
+        const rect  = wrap.getBoundingClientRect();
+        const vh    = window.innerHeight || 1;
+        const total = rect.height - vh;
+        const scrolled = -rect.top;
+        return Math.max(0, Math.min(1, total > 0 ? scrolled / total : 0));
+      }
+
+      // Gleiche Positions-Kurve wie im Original:
+      //   0.00–0.18 → bleibt bei 90%
+      //   0.18–0.65 → gleitet von 90% auf 10% (ease-out cubic)
+      //   0.65–1.00 → läuft von 10% auf 50% (ease-in-out)
+      function progressToPos(p) {
+        if (p < 0.18) return 90;
+        if (p < 0.65) {
+          const t = (p - 0.18) / (0.65 - 0.18);
+          const eased = 1 - Math.pow(1 - t, 3);
+          return 90 - 80 * eased;       // 90 → 10
+        }
+        const t = (p - 0.65) / (1 - 0.65);
+        const eased = t < 0.5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+        return 10 + 40 * eased;         // 10 → 50
+      }
+
+      function tick() {
+        raf = 0;
+        const p = scrollToProgress();
+        setSliderPos(progressToPos(p), after, line, handle);
+      }
+
+      window.addEventListener('scroll', () => { if (!raf) raf = requestAnimationFrame(tick); }, { passive: true });
+      window.addEventListener('resize', () => { if (!raf) raf = requestAnimationFrame(tick); });
+      tick();
+    })();
+  </script>
+</body>
+</html>
